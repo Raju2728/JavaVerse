@@ -16,13 +16,172 @@ const customModulesMap = {
 };
 
 /**
+ * Types of Operators data for the Operators topic (Module 2, Topic 3).
+ */
+const operatorTypesData = [
+  {
+    name: 'Arithmetic Operators',
+    icon: '➕',
+    description: 'Perform basic mathematical operations like addition, subtraction, multiplication, division, and modulus.',
+    operators: [
+      { symbol: '+', name: 'Addition', example: '10 + 5 = 15' },
+      { symbol: '-', name: 'Subtraction', example: '10 - 5 = 5' },
+      { symbol: '*', name: 'Multiplication', example: '10 * 5 = 50' },
+      { symbol: '/', name: 'Division', example: '10 / 3 = 3 (integer division)' },
+      { symbol: '%', name: 'Modulus', example: '10 % 3 = 1 (remainder)' },
+    ],
+    code: `int a = 10, b = 3;
+System.out.println(a + b);  // 13
+System.out.println(a - b);  // 7
+System.out.println(a * b);  // 30
+System.out.println(a / b);  // 3
+System.out.println(a % b);  // 1`,
+  },
+  {
+    name: 'Relational (Comparison) Operators',
+    icon: '⚖️',
+    description: 'Compare two values and return a boolean result (true or false). Used extensively in conditions and loops.',
+    operators: [
+      { symbol: '==', name: 'Equal to', example: '5 == 5 → true' },
+      { symbol: '!=', name: 'Not equal to', example: '5 != 3 → true' },
+      { symbol: '>', name: 'Greater than', example: '5 > 3 → true' },
+      { symbol: '<', name: 'Less than', example: '5 < 3 → false' },
+      { symbol: '>=', name: 'Greater than or equal', example: '5 >= 5 → true' },
+      { symbol: '<=', name: 'Less than or equal', example: '3 <= 5 → true' },
+    ],
+    code: `int x = 10, y = 20;
+System.out.println(x == y);  // false
+System.out.println(x != y);  // true
+System.out.println(x > y);   // false
+System.out.println(x < y);   // true
+System.out.println(x >= 10); // true
+System.out.println(y <= 20); // true`,
+  },
+  {
+    name: 'Logical Operators',
+    icon: '🔗',
+    description: 'Combine multiple boolean expressions. Essential for building complex conditional logic.',
+    operators: [
+      { symbol: '&&', name: 'Logical AND', example: 'true && false → false' },
+      { symbol: '||', name: 'Logical OR', example: 'true || false → true' },
+      { symbol: '!', name: 'Logical NOT', example: '!true → false' },
+    ],
+    code: `boolean a = true, b = false;
+System.out.println(a && b);  // false
+System.out.println(a || b);  // true
+System.out.println(!a);      // false
+System.out.println(!b);      // true
+
+// Short-circuit evaluation
+int x = 5;
+if (x > 0 && x < 10) {
+    System.out.println("x is between 1 and 9");
+}`,
+  },
+  {
+    name: 'Assignment Operators',
+    icon: '📝',
+    description: 'Assign values to variables. Compound assignment operators combine an operation with assignment for concise code.',
+    operators: [
+      { symbol: '=', name: 'Simple Assignment', example: 'a = 10' },
+      { symbol: '+=', name: 'Add and Assign', example: 'a += 5 → a = a + 5' },
+      { symbol: '-=', name: 'Subtract and Assign', example: 'a -= 3 → a = a - 3' },
+      { symbol: '*=', name: 'Multiply and Assign', example: 'a *= 2 → a = a * 2' },
+      { symbol: '/=', name: 'Divide and Assign', example: 'a /= 4 → a = a / 4' },
+      { symbol: '%=', name: 'Modulus and Assign', example: 'a %= 3 → a = a % 3' },
+    ],
+    code: `int num = 10;
+num += 5;   // num = 15
+num -= 3;   // num = 12
+num *= 2;   // num = 24
+num /= 4;   // num = 6
+num %= 4;   // num = 2
+System.out.println(num); // 2`,
+  },
+  {
+    name: 'Unary Operators',
+    icon: '1️⃣',
+    description: 'Operate on a single operand. Includes increment, decrement, negation, and bitwise complement.',
+    operators: [
+      { symbol: '++', name: 'Increment', example: 'a++ or ++a → a = a + 1' },
+      { symbol: '--', name: 'Decrement', example: 'a-- or --a → a = a - 1' },
+      { symbol: '+', name: 'Unary Plus', example: '+a (positive value)' },
+      { symbol: '-', name: 'Unary Minus', example: '-a (negates value)' },
+      { symbol: '!', name: 'Logical NOT', example: '!true → false' },
+      { symbol: '~', name: 'Bitwise Complement', example: '~5 → -6' },
+    ],
+    code: `int a = 10;
+System.out.println(a++);  // 10 (post-increment: uses then increments)
+System.out.println(a);    // 11
+System.out.println(++a);  // 12 (pre-increment: increments then uses)
+System.out.println(--a);  // 11 (pre-decrement)
+System.out.println(-a);   // -11 (unary minus)
+
+boolean flag = true;
+System.out.println(!flag); // false`,
+  },
+  {
+    name: 'Bitwise Operators',
+    icon: '💻',
+    description: 'Operate on individual bits of integer values. Used in low-level programming, encryption, and performance optimization.',
+    operators: [
+      { symbol: '&', name: 'Bitwise AND', example: '5 & 3 → 1 (0101 & 0011 = 0001)' },
+      { symbol: '|', name: 'Bitwise OR', example: '5 | 3 → 7 (0101 | 0011 = 0111)' },
+      { symbol: '^', name: 'Bitwise XOR', example: '5 ^ 3 → 6 (0101 ^ 0011 = 0110)' },
+      { symbol: '~', name: 'Bitwise NOT', example: '~5 → -6' },
+      { symbol: '<<', name: 'Left Shift', example: '5 << 1 → 10' },
+      { symbol: '>>', name: 'Right Shift', example: '10 >> 1 → 5' },
+      { symbol: '>>>', name: 'Unsigned Right Shift', example: '-1 >>> 1 → 2147483647' },
+    ],
+    code: `int a = 5, b = 3;  // a = 0101, b = 0011
+System.out.println(a & b);   // 1  (0001)
+System.out.println(a | b);   // 7  (0111)
+System.out.println(a ^ b);   // 6  (0110)
+System.out.println(~a);      // -6
+System.out.println(a << 1);  // 10 (1010)
+System.out.println(a >> 1);  // 2  (0010)`,
+  },
+  {
+    name: 'Ternary Operator',
+    icon: '❓',
+    description: 'A shorthand for if-else that returns a value based on a condition. It is the only operator in Java that takes three operands.',
+    operators: [
+      { symbol: '? :', name: 'Ternary', example: 'condition ? valueIfTrue : valueIfFalse' },
+    ],
+    code: `int age = 20;
+String status = (age >= 18) ? "Adult" : "Minor";
+System.out.println(status);  // Adult
+
+int a = 10, b = 20;
+int max = (a > b) ? a : b;
+System.out.println("Max: " + max);  // Max: 20`,
+  },
+  {
+    name: 'instanceof Operator',
+    icon: '🔍',
+    description: 'Tests whether an object is an instance of a specific class or interface. Returns true or false. Crucial for type-safe casting.',
+    operators: [
+      { symbol: 'instanceof', name: 'Type Check', example: 'obj instanceof String → true/false' },
+    ],
+    code: `String text = "Hello Java";
+System.out.println(text instanceof String);  // true
+System.out.println(text instanceof Object);  // true
+
+Object num = 42;
+if (num instanceof Integer) {
+    System.out.println("It's an Integer!");  // Prints this
+}`,
+  },
+];
+
+/**
  * Dynamic Topic Generator for remaining modules to ensure 100% complete schema.
  */
 function generateFallbackTopic(moduleObj, topicTitle, topicIndex) {
   const topicId = topicIndex + 1;
   const modId = moduleObj.id;
 
-  return {
+  const topic = {
     id: topicId,
     moduleId: modId,
     title: topicTitle,
@@ -127,6 +286,13 @@ public class Advanced${topicTitle.replace(/[^a-zA-Z0-9]/g, '')} {
       thanglish: `${topicTitle}-nraathu unga **Toolbox-la irukura specific Tool** 🛠️ madhiri! Mutto adikka hammer use panra madhiri, ${moduleObj.title}-la indha requirement vandha ${topicTitle} thaan use pannanum! Tea kadaikku pona tea solra madhiri, simple ah purinjukollalalam! ☕`,
     },
   };
+
+  // Inject typesOfOperators for the Operators topic in Module 2
+  if (modId === 2 && topicTitle === 'Operators') {
+    topic.typesOfOperators = operatorTypesData;
+  }
+
+  return topic;
 }
 
 /**

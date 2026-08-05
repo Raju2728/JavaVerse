@@ -132,6 +132,62 @@ export default function TopicViewer({ topic, totalTopicsInModule }) {
         </div>
       </section>
 
+      {/* Types of Operators — shown only for the Operators topic */}
+      {topic.typesOfOperators && (
+        <section className="space-y-5">
+          <h3 className="text-lg font-bold text-white flex items-center gap-2 font-display">
+            <Zap className="w-5 h-5 text-amber-400" />
+            <span>Types of Operators in Java</span>
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {topic.typesOfOperators.map((type, idx) => (
+              <div
+                key={idx}
+                className="p-5 rounded-3xl bg-slate-900/70 border border-white/10 space-y-4 backdrop-blur-xl shadow-xl hover:border-blue-500/30 transition-all duration-300"
+              >
+                {/* Type Header */}
+                <div className="flex items-center gap-3">
+                  <span className="text-2xl">{type.icon}</span>
+                  <div>
+                    <h4 className="text-sm font-bold text-white">{type.name}</h4>
+                    <p className="text-xs text-slate-400 leading-relaxed mt-0.5">{type.description}</p>
+                  </div>
+                </div>
+
+                {/* Operators Table */}
+                <div className="overflow-x-auto rounded-2xl border border-slate-800">
+                  <table className="w-full text-xs">
+                    <thead>
+                      <tr className="bg-slate-950 text-slate-400">
+                        <th className="px-3 py-2 text-left font-bold uppercase tracking-wider">Symbol</th>
+                        <th className="px-3 py-2 text-left font-bold uppercase tracking-wider">Name</th>
+                        <th className="px-3 py-2 text-left font-bold uppercase tracking-wider">Example</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {type.operators.map((op, opIdx) => (
+                        <tr key={opIdx} className="border-t border-slate-800/60 hover:bg-slate-800/40 transition-colors">
+                          <td className="px-3 py-2 font-mono font-bold text-sky-400">{op.symbol}</td>
+                          <td className="px-3 py-2 text-slate-300">{op.name}</td>
+                          <td className="px-3 py-2 font-mono text-emerald-400">{op.example}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+
+                {/* Code Example */}
+                {type.code && (
+                  <pre className="p-4 rounded-2xl bg-slate-950 text-[11px] font-mono text-sky-300 overflow-x-auto border border-slate-800 leading-relaxed">
+                    {type.code}
+                  </pre>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* 5. Syntax */}
       {topic.syntax && (
         <section className="p-6 rounded-3xl bg-slate-950 border border-white/10 space-y-3 shadow-2xl">
